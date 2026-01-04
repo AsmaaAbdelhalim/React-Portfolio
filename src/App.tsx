@@ -3,55 +3,99 @@ import { useEffect, useState, useRef } from 'react'
 type Theme = 'light' | 'dark'
 
 const SOCIALS = {
-  github: 'https://github.com/your-username',
-  linkedin: 'https://www.linkedin.com/in/your-username',
-  x: 'https://x.com/-username',
-  // This opens a new Gmail compose window addressed to you – replace with your real Gmail address.
-  email: 'https://mail.google.com/mail/?view=cm&fs=1&to=yourgmail@gmail.com',
-  resume: '/cv.pdf', // PDF CV file in public folder - add your CV.pdf file there
+  github: 'https://github.com/AsmaaAbdelhalim',
+  linkedin: 'https://www.linkedin.com/in/asmaa-mohamed-abdelhalim',
+  phone: 'tel:01024417723',
+  address: 'Cairo, Egypt',
+  gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=asma23bdel7alim@gmail.com',
+  yahoo: 'https://mail.yahoo.com/d/compose?to=asma2_3bdel7alim48@yahoo.com',
+  resume: '/Asmaa-Abdelhalim-CV.pdf', // PDF CV file in public folder - add your CV.pdf file there
 }
 
 const PROJECTS = [
   {
-    title: 'Modern Portfolio',
-    description:
-      'A blazing-fast single-page portfolio built with React, TypeScript and Vite, featuring smooth animations and dark / light themes.',
-    tech: ['React', 'TypeScript', 'Vite', 'CSS'],
-    liveUrl: '#',
-    codeUrl: 'https://github.com/your-username/modern-portfolio',
-  },
-  {
     title: 'Laravel Courses Platform',
-    description:
-      'Real‑time dashboard for monitoring API performance, with charts, filters and responsive layout.',
-    tech: ['laravel', 'MySql'],
+    description: 'A Laravel online learning platform that lets users register, browse and enroll in courses, with dashboards for students, teachers, and admins.',
+    tech: ['laravel', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
     liveUrl: '#',
-    codeUrl: 'https://github.com/your-username/api-dashboard',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/courses',
   },
   {
     title: 'Laravel E‑commerce',
     description:
       'Pixel‑perfect storefront UI with product filtering, cart interactions and smooth micro‑animations.',
-    tech: ['React', 'Tailwind', 'Stripe UI'],
+    tech: ['laravel', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
     liveUrl: '#',
-    codeUrl: 'https://github.com/your-username/ecommerce-ui',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/laravel-Ecommerce',
   },
   {
-    title: 'E‑commerce UI',
+    title: 'Angular E‑commerce',
     description:
       'Pixel‑perfect storefront UI with product filtering, cart interactions and smooth micro‑animations.',
-    tech: ['React', 'Tailwind', 'Stripe UI'],
+    tech: ['Angular', 'typescript', ],
     liveUrl: '#',
-    codeUrl: 'https://github.com/your-username/ecommerce-ui',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/angular-pro',
   },
   {
-    title: 'E‑commerce UI',
+    title: 'Node.js E‑commerce',
     description:
       'Pixel‑perfect storefront UI with product filtering, cart interactions and smooth micro‑animations.',
-    tech: ['React', 'Tailwind', 'Stripe UI'],
+    tech: ['Node.js', 'express', 'MongoDB'],
     liveUrl: '#',
-    codeUrl: 'https://github.com/your-username/ecommerce-ui',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/nodeProject',
   },
+  {
+    title: 'Laravel Blog',
+    description:
+      'A Laravel blog that lets users register, browse and read blogs, with dashboards for admins.',
+    tech: ['laravel', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: '#',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/laravel_Blog',
+  },
+  {
+    title: 'Laravel Portfolio',
+    description:
+      'A Laravel portfolio that lets users register, browse and read blogs, with dashboards for admins.',
+    tech: ['laravel', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: '#',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/laravel_Portfolio',
+  },
+  {
+    title: 'PHP Cafeteria',
+    description:
+      'A PHP cafeteria that lets users register, browse and read blogs, with dashboards for admins.',
+    tech: ['PHP', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: '#',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/cafeteria',
+  }
+  
+]
+
+const CERTIFICATIONS = [
+
+  {
+    title: 'Laravel',
+    description:
+      'A Laravel certification that lets users register, browse and read blogs, with dashboards for admins.',
+    tech: ['Laravel', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: '#',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/laravel-certification',
+  },
+  {
+    title: 'PHP',
+    description:
+      'A PHP certification that lets users register, browse and read blogs, with dashboards for admins.',
+    tech: ['PHP', 'MySql', 'Bootstrap', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: '#',
+    codeUrl: 'https://github.com/AsmaaAbdelhalim/php-certification',
+  },
+  {
+    title: 'Node.js',
+    description: 'A Node.js certification demonstrating expertise in server-side JavaScript development.',
+    tech: ['Node.js', 'Express', 'MongoDB'],
+    liveUrl: '#',
+    codeUrl: '#',
+  }
 ]
 
 const SKILLS = [
@@ -134,6 +178,7 @@ function Navbar({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => v
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
           <a href="#contact">Contact</a>
         </nav>
         <div className="nav-actions">
@@ -164,11 +209,8 @@ function Hero() {
     <section id="hero" className="section hero-section">
       <div className="hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Web Developer · React & TypeScript</p>
-          <h1 className="hero-title">
-            I build <span className="gradient-text">modern</span> &{' '}
-            <span className="gradient-text">animated</span> web experiences.
-          </h1>
+          <p className="eyebrow">Full Stack Web Developer</p>
+          <h1 className="hero-title"><span className="gradient-text">Asmaa Mohamed Abdelhalim</span></h1>
           <p className="hero-subtitle">
             I craft high‑performance, responsive interfaces with clean architecture, smooth micro‑interactions and
             accessible UX.
@@ -318,6 +360,55 @@ function Projects() {
   )
 }
 
+function Certifications() {
+  const { ref, isVisible } = useScrollAnimation()
+  return (
+    <section id="certifications" ref={ref} className={`section ${isVisible ? 'animate-in' : ''}`}>
+      <div className="section-header">
+        <p className="section-eyebrow">Certifications</p>
+        <h2 className="section-title">My Certifications</h2>
+        <p className="section-description">A few certifications that showcase my approach to UI, performance and developer experience.</p>
+      </div>
+      <div className="certifications-grid">
+        {CERTIFICATIONS.map((certification, index) => (
+          <article key={`${certification.title}-${index}`} className="certification-card" style={{ animationDelay: `${index * 0.15}s` }}>
+            <div className="certification-body">
+              <h3>
+                <span className="certification-badge">🏆</span>
+                {certification.title}
+              </h3>
+              {certification.description && <p>{certification.description}</p>}
+            </div>
+            <div className="certification-footer">
+              {certification.tech && certification.tech.length > 0 && (
+                <div className="certification-tags">
+                  {certification.tech.map(tag => (
+                    <span key={tag} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="certification-links">
+                {certification.liveUrl && certification.liveUrl !== '#' && (
+                  <a href={certification.liveUrl} target="_blank" rel="noreferrer">
+                    Live
+                  </a>
+                )}
+                {certification.codeUrl && (
+                  <a href={certification.codeUrl} target="_blank" rel="noreferrer">
+                    Code
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Contact() {
   const { ref, isVisible } = useScrollAnimation()
   return (
@@ -333,20 +424,25 @@ function Contact() {
           <p>
             Click the Gmail button to open a new message to me in Gmail, or connect through any of my social profiles.
           </p>
-          <a href={SOCIALS.email} className="btn primary">
-            📧 Open Gmail
+          <a href={SOCIALS.phone} className="btn primary">
+            Call me
+          </a>
+          <a href={SOCIALS.gmail} className="btn primary">
+            Send me an email
+          </a>
+          <a href={SOCIALS.yahoo} className="btn primary">
+            Send me an email (Yahoo)
           </a>
           <div className="contact-socials">
             <a href={SOCIALS.github} target="_blank" rel="noreferrer">
-              🐙 GitHub
+              <img src="/github.png" alt="GitHub" /> GitHub
             </a>
             <a href={SOCIALS.linkedin} target="_blank" rel="noreferrer">
-              💼 LinkedIn
+              <i className="fa-brands fa-linkedin" /> LinkedIn
             </a>
-            <a href={SOCIALS.x} target="_blank" rel="noreferrer">
-              ✖ X (Twitter)
-            </a>
+          
           </div>
+          tel : 01024417723
         </div>
       </div>
     </section>
@@ -373,6 +469,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <Certifications />
         <Contact />
       </main>
       <Footer />
